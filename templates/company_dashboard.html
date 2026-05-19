@@ -1,0 +1,148 @@
+{% extends "base.html" %}
+
+{% block title %}Company Dashboard - EDtech{% endblock %}
+
+{% block content %}
+<div class="dashboard">
+    <div class="dashboard-header">
+        <h1>Welcome, <span id="companyName">Company</span>!</h1>
+        <button class="btn btn-primary" onclick="showPostTaskModal()">+ Post New Task</button>
+    </div>
+    
+    <div class="dashboard-stats">
+        <div class="stat-card">
+            <h3>Active Tasks</h3>
+            <div class="stat-value" id="activeTasks">0</div>
+        </div>
+        <div class="stat-card">
+            <h3>Total Submissions</h3>
+            <div class="stat-value" id="totalSubmissions">0</div>
+        </div>
+        <div class="stat-card">
+            <h3>Pending Review</h3>
+            <div class="stat-value" id="pendingReview">0</div>
+        </div>
+    </div>
+    
+    <div class="dashboard-tabs">
+        <button class="tab-btn active" onclick="showTab('my-tasks')">My Tasks</button>
+        <button class="tab-btn" onclick="showTab('submissions')">Submissions to Review</button>
+    </div>
+    
+    <div id="my-tasks" class="tab-content active">
+        <div class="tasks-list" id="companyTasksList">
+            <div class="loading">Loading tasks...</div>
+        </div>
+    </div>
+    
+    <div id="submissions" class="tab-content" style="display:none;">
+        <div class="submissions-list" id="submissionsToReview">
+            <div class="loading">Loading submissions...</div>
+        </div>
+    </div>
+</div>
+
+<!-- Post Task Modal -->
+<div id="postTaskModal" class="modal">
+    <div class="modal-content large">
+        <span class="close" onclick="closePostTaskModal()">&times;</span>
+        <h2>Post New Internship Task</h2>
+        <form id="postTaskForm" onsubmit="createTask(event)">
+            <div class="form-group">
+                <label for="title">Task Title</label>
+                <input type="text" id="title" required placeholder="e.g., Build a REST API with Flask">
+            </div>
+            <div class="form-group">
+                <label for="description">Description</label>
+                <textarea id="description" rows="5" required placeholder="Detailed task description, requirements, and deliverables..."></textarea>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="category">Category</label>
+                    <select id="category" required>
+                        <option value="Web Development">Web Development</option>
+                        <option value="Mobile Development">Mobile Development</option>
+                        <option value="Data Science">Data Science</option>
+                        <option value="AI/ML">AI/ML</option>
+                        <option value="DevOps">DevOps</option>
+                        <option value="UI/UX Design">UI/UX Design</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="difficulty">Difficulty</label>
+                    <select id="difficulty" required>
+                        <option value="beginner">Beginner</option>
+                        <option value="intermediate">Intermediate</option>
+                        <option value="advanced">Advanced</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="duration_days">Duration (days)</label>
+                    <input type="number" id="duration_days" required value="7" min="1" max="30">
+                </div>
+                <div class="form-group">
+                    <label for="points">Points</label>
+                    <input type="number" id="points" required value="100" min="10" max="1000">
+                </div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Post Task</button>
+        </form>
+    </div>
+</div>
+
+<!-- Evaluation Modal -->
+<div id="evaluateModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeEvaluateModal()">&times;</span>
+        <h2>Evaluate Submission</h2>
+        <form id="evaluateForm" onsubmit="submitEvaluation(event)">
+            <input type="hidden" id="evaluateSubmissionId">
+            <div class="form-group">
+                <label>Student Name</label>
+                <p id="studentName"></p>
+            </div>
+            <div class="form-group">
+                <label>Rating (1-5)</label>
+                <select id="rating" required>
+                    <option value="5">5 - Excellent</option>
+                    <option value="4">4 - Good</option>
+                    <option value="3">3 - Average</option>
+                    <option value="2">2 - Below Average</option>
+                    <option value="1">1 - Poor</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="skill_score">Skill Score (0-100)</label>
+                <input type="number" id="skill_score" required min="0" max="100">
+            </div>
+            <div class="form-group">
+                <label for="feedback">Feedback</label>
+                <textarea id="feedback" rows="4" placeholder="Provide constructive feedback..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Submit Evaluation</button>
+        </form>
+    </div>
+</div>
+
+<!-- Job Offer Modal -->
+<div id="offerModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeOfferModal()">&times;</span>
+        <h2>Send Job Offer</h2>
+        <form id="offerForm" onsubmit="submitOffer(event)">
+            <input type="hidden" id="offerSubmissionId">
+            <div class="form-group">
+                <label>Student Name</label>
+                <p id="offerStudentName"></p>
+            </div>
+            <div class="form-group">
+                <label for="offerMessage">Offer Message</label>
+                <textarea id="offerMessage" rows="5" placeholder="Write your job offer message to the student..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Send Offer</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

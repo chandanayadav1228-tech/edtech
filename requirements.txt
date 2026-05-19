@@ -1,0 +1,7 @@
+Flask==2.3.3
+flask-cors==4.0.0
+flask-jwt-extended==4.5.2
+mysql-connector-python==8.1.0
+Werkzeug==2.3.7
+pycryptodome==3.18.0
+python-dotenv==1.0.0

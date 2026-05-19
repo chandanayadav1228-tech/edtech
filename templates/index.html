@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block title %}Welcome to EDtech{% endblock %}
+
+{% block content %}
+<div class="hero-section">
+    <div class="hero-content">
+        <h1>Welcome to EDtech</h1>
+        <p class="hero-subtitle">Bridge the gap between academic learning and industry requirements through verified skill profiles</p>
+        
+        <div class="feature-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🎯</div>
+                <h3>Real-World Tasks</h3>
+                <p>Complete authentic internship tasks posted by leading companies</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h3>Verified Skill Profiles</h3>
+                <p>Get your skills validated by industry professionals</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">🏆</div>
+                <h3>Skill-Based Hiring</h3>
+                <p>Companies hire based on demonstrated skills, not just resumes</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">🔒</div>
+                <h3>Secure Platform</h3>
+                <p>Enterprise-grade security with encrypted data and JWT authentication</p>
+            </div>
+        </div>
+        
+        <div class="cta-buttons">
+            <a href="/register" class="btn btn-primary">Get Started</a>
+            <a href="/login" class="btn btn-secondary">Login</a>
+        </div>
+    </div>
+</div>
+
+<div class="stats-section">
+    <div class="stat-item">
+        <div class="stat-number">500+</div>
+        <div class="stat-label">Tasks Completed</div>
+    </div>
+    <div class="stat-item">
+        <div class="stat-number">100+</div>
+        <div class="stat-label">Partner Companies</div>
+    </div>
+    <div class="stat-item">
+        <div class="stat-number">1000+</div>
+        <div class="stat-label">Active Students</div>
+    </div>
+    <div class="stat-item">
+        <div class="stat-number">90%</div>
+        <div class="stat-label">Hiring Success Rate</div>
+    </div>
+</div>
+{% endblock %}

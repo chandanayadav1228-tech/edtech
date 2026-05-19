@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+
+{% block title %}Student Dashboard - EDtech{% endblock %}
+
+{% block content %}
+<div class="dashboard">
+    <div class="dashboard-header">
+        <h1>Welcome, <span id="studentName">Student</span>!</h1>
+        <div class="skill-score">
+            <h3>Your Skill Score</h3>
+            <div class="score-circle" id="skillScore">0</div>
+        </div>
+    </div>
+    
+    <div class="dashboard-stats">
+        <div class="stat-card">
+            <h3>Tasks Completed</h3>
+            <div class="stat-value" id="completedTasks">0</div>
+        </div>
+        <div class="stat-card">
+            <h3>Overall Rating</h3>
+            <div class="stat-value" id="overallRating">0.0</div>
+        </div>
+        <div class="stat-card">
+            <h3>Points Earned</h3>
+            <div class="stat-value" id="totalPoints">0</div>
+        </div>
+        <div class="stat-card">
+            <h3>Verified Skills</h3>
+            <div class="stat-value" id="verifiedSkills">0</div>
+        </div>
+    </div>
+    
+    <div class="dashboard-tabs">
+        <button class="tab-btn active" onclick="showTab('available-tasks')">Available Tasks</button>
+        <button class="tab-btn" onclick="showTab('my-submissions')">My Submissions</button>
+        <button class="tab-btn" onclick="showTab('skill-profile')">Skill Profile</button>
+    </div>
+    
+    <div id="available-tasks" class="tab-content active">
+        <div class="tasks-grid" id="tasksList">
+            <div class="loading">Loading tasks...</div>
+        </div>
+    </div>
+    
+    <div id="my-submissions" class="tab-content" style="display:none;">
+        <div class="submissions-list" id="submissionsList">
+            <div class="loading">Loading submissions...</div>
+        </div>
+    </div>
+    
+    <div id="skill-profile" class="tab-content" style="display:none;">
+        <div class="profile-card" id="skillProfileContent">
+            <div class="loading">Loading profile...</div>
+        </div>
+    </div>
+</div>
+
+<!-- Task Submission Modal -->
+<div id="submitModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <h2>Submit Task</h2>
+        <form id="submitForm" onsubmit="submitTask(event)">
+            <input type="hidden" id="submitTaskId">
+            <div class="form-group">
+                <label>Task Title</label>
+                <p id="taskTitle"></p>
+            </div>
+            <div class="form-group">
+                <label for="submission_text">Your Solution</label>
+                <textarea id="submission_text" rows="8" placeholder="Describe your approach and solution..."></textarea>
+            </div>
+            <div class="form-group">
+                <label for="file">Upload File (Optional)</label>
+                <input type="file" id="file" accept=".pdf,.doc,.docx,.zip,.txt,.py,.js">
+            </div>
+            <button type="submit" class="btn btn-primary">Submit Task</button>
+        </form>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    loadStudentDashboard();
+    setInterval(loadStudentDashboard, 30000); // Auto-refresh every 30 seconds
+    
+    function showTab(tabId) {
+        document.querySelectorAll('.tab-content').forEach(tab => tab.style.display = 'none');
+        document.getElementById(tabId).style.display = 'block';
+        
+        document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+        event.target.classList.add('active');
+    }
+    
+    function openSubmitModal(taskId, taskTitle) {
+        document.getElementById('submitTaskId').value = taskId;
+        document.getElementById('taskTitle').innerText = taskTitle;
+        document.getElementById('submitModal').style.display = 'block';
+    }
+    
+    function closeModal() {
+        document.getElementById('submitModal').style.display = 'none';
+        document.getElementById('submitForm').reset();
+    }
+</script>
+{% endblock %}

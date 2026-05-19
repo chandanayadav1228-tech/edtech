@@ -1,0 +1,102 @@
+﻿{% extends "base.html" %}
+
+{% block title %}Admin Dashboard - EDtech{% endblock %}
+
+{% block content %}
+<div class="dashboard">
+    <div class="dashboard-header">
+        <h1>EDtech Admin Panel</h1>
+        <p>Manage users and platform settings from one place.</p>
+    </div>
+
+    <div class="dashboard-stats">
+        <div class="stat-card">
+            <h3>Total Users</h3>
+            <div class="stat-value" id="totalUsers">0</div>
+            <p class="stat-desc">All registered accounts</p>
+        </div>
+        <div class="stat-card">
+            <h3>Verified Users</h3>
+            <div class="stat-value" id="verifiedUsers">0</div>
+            <p class="stat-desc">Verified student/company accounts</p>
+        </div>
+        <div class="stat-card">
+            <h3>Admins</h3>
+            <div class="stat-value" id="adminCount">0</div>
+            <p class="stat-desc">Admin users with elevated access</p>
+        </div>
+    </div>
+
+    <div class="dashboard-tabs">
+        <button class="tab-btn active" onclick="showTab(event, 'users')">User Management</button>
+        <button class="tab-btn" onclick="showTab(event, 'settings')">Platform Configurations</button>
+    </div>
+
+    <div id="users" class="tab-content active">
+        <div class="admin-section">
+            <h2>User Management</h2>
+            <p>View and manage all platform users, including students, companies, and admins.</p>
+
+            <div class="user-controls">
+                <button class="btn btn-primary" onclick="loadUsers()">Refresh User List</button>
+            </div>
+
+            <div class="user-list" id="userList">
+                <div class="loading">Loading users...</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="settings" class="tab-content" style="display:none;">
+        <div class="admin-section">
+            <h2>Platform Configurations</h2>
+            <p>Configure default platform settings for new users and support communication.</p>
+
+            <form id="platformConfigForm" onsubmit="savePlatformConfig(event)">
+                <div class="form-group">
+                    <label for="platformName">Platform Name</label>
+                    <input type="text" id="platformName" name="platformName" class="form-control" placeholder="EDtech" required />
+                </div>
+                <div class="form-group">
+                    <label for="supportEmail">Support Email</label>
+                    <input type="email" id="supportEmail" name="supportEmail" class="form-control" placeholder="admin@edtech.com" required />
+                </div>
+                <div class="form-group">
+                    <label for="defaultRole">Default New User Role</label>
+                    <select id="defaultRole" name="defaultRole" class="form-control">
+                        <option value="student">Student</option>
+                        <option value="company">Company</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="autoVerifyNewUsers">Auto-verify New Users</label>
+                    <select id="autoVerifyNewUsers" name="autoVerifyNewUsers" class="form-control">
+                        <option value="true">Yes</option>
+                        <option value="false">No</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="welcomeMessage">Welcome Message</label>
+                    <textarea id="welcomeMessage" name="welcomeMessage" class="form-control" rows="4" placeholder="Welcome to EDtech!"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Save Configurations</button>
+            </form>
+
+            <div class="config-notes">
+                <p>Settings are stored locally for now and can be expanded to backend persistence later.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- User Modal -->
+<div id="userModal" class="modal">
+    <div class="modal-content large">
+        <span class="close" onclick="closeUserModal()">&times;</span>
+        <h2 id="userModalTitle">User Details</h2>
+        <div id="userModalContent">
+            <div class="loading">Loading user information...</div>
+        </div>
+    </div>
+</div>
+{% endblock %}
